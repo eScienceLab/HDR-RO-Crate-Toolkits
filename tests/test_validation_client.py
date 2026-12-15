@@ -6,7 +6,7 @@ from unittest.mock import Mock, patch
 from toolkits.clients.validation_client import validate_rocrate_metadata
 
 
-MOCK_API_URL = "https://cratey.validator.api"
+MOCK_API_URL = "https://rocrate.validation.api"
 SERIALISED_METADATA = '{"@context": "https://w3id.org/ro/crate/1.2/context"}'
 
 @patch("toolkits.clients.validation_client.requests.post")
@@ -16,7 +16,7 @@ def test_validate_rocrate_metadata(mock_post):
     mock_response.raise_for_status.return_value = None
     mock_post.return_value = mock_response
 
-    with patch("toolkits.clients.validation_client.CRATEY_VALIDATOR_API_URL", MOCK_API_URL):
+    with patch("toolkits.clients.validation_client.ROCRATE_VALIDATION_API_URL", MOCK_API_URL):
         response_json = validate_rocrate_metadata(SERIALISED_METADATA)
 
     # requests.post should be called with the following

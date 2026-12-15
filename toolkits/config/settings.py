@@ -10,7 +10,7 @@ def _get_required_env(name: str) -> str:
         raise RuntimeError(f"Missing required environment variable: {name}")
     return value
 
-CRATEY_VALIDATOR_API_URL = _get_required_env("CRATEY_VALIDATOR_API_URL")
+CRATEY_VALIDATOR_API_URL = _get_required_env("ROCRATE_VALIDATION_API_URL")
 
 ROCRATE_METADATA_FILENAME = "ro-crate-metadata.json"
 
