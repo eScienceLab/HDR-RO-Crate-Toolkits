@@ -9,7 +9,7 @@ dependencies = [
     "python-dotenv==1.2.2",
     "rocrate==0.17.0",
     "five-safes-tes-workbench==1.1.1",
-    "fivesafe_crate_py @ git+https://github.com/eScienceLab/5s-crate-py",
+    "fivesafe_crate_py @ git+https://github.com/eScienceLab/5s-crate-py@0ed9bbf6125152214c3b79a77f1ab03960de61ff",
     # Imported directly to catch Workbench config and S3 errors; lower bounds
     # only, so they stay compatible with the versions Workbench requires.
     "pyyaml>=6.0.3",
