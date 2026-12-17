@@ -2,8 +2,6 @@
 
 Command-line tools for submitting analysis tasks described in [Five Safes RO-Crates](https://github.com/eScienceLab/5s-crate-py) to a Five Safes TES (5S-TES) federated analytics system, and for packaging the results back into an RO-Crate.
 
-Small change.
-
 ## Overview
 
 The toolkit provides two commands:
