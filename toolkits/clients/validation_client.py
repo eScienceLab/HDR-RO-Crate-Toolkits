@@ -1,7 +1,7 @@
 import requests
 
 from urllib.parse import urljoin
-from toolkits.config.settings import CRATEY_VALIDATOR_API_URL
+from toolkits.config.settings import ROCRATE_VALIDATION_API_URL
 
 def validate_rocrate_metadata(serialised_metadata: str) -> dict:
     """Validate a RO-Crate metadata by sending it to validation API.
@@ -26,7 +26,7 @@ def validate_rocrate_metadata(serialised_metadata: str) -> dict:
     if not isinstance(serialised_metadata, str):
         raise TypeError("serialised_metadata must be a string")
 
-    url = urljoin(CRATEY_VALIDATOR_API_URL, "v1/ro_crates/validate_metadata")
+    url = urljoin(ROCRATE_VALIDATION_API_URL, "v1/ro_crates/validate_metadata")
     headers = {
         "accept": "application/json",
         "Content-Type": "application/json"

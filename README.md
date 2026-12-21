@@ -21,7 +21,7 @@ To run a local 5S-TES demonstration stack, follow the [5S-TES test environment t
 
 Before submitting, `rocrate-tes-submit` sends the crate's metadata to the RO-Crate Validation Service, which checks it against the RO-Crate specification. If validation fails, the task is not submitted.
 
-The service's URL is set by `CRATEY_VALIDATOR_API_URL` (see [step 3](#3-configure-env)). In the demonstration stack the validator runs at `http://localhost:5001`, using the `ghcr.io/esciencelab/ro-crate-validation-service-fivesafes-profile:2.2.1` image. Use `--disable_roc_validator` to skip validation, for example when no validator is available.
+The service's URL is set by `ROCRATE_VALIDATION_API_URL` (see [step 3](#3-configure-env)). In the demonstration stack the validator runs at `http://localhost:5001`, using the `ghcr.io/esciencelab/ro-crate-validation-service-fivesafes-profile:2.2.1` image. Use `--disable_roc_validator` to skip validation, for example when no validator is available.
 
 ## Requirements
 
@@ -76,7 +76,7 @@ This installs:
 Make a copy of `env.template`, rename it to `.env` and populate the variables.
 
 Required variables:
-- `CRATEY_VALIDATOR_API_URL`: The URL for the ro-crate validation service. This is `http://localhost:5001` for the demonstration 5S-TES stack.
+- `ROCRATE_VALIDATION_API_URL`: The URL for the ro-crate validation service. This is `http://localhost:5001` for the demonstration 5S-TES stack.
 
 ### 4. Configure the 5S TES Workbench config file
 

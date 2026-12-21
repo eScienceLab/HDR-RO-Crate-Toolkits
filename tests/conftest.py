@@ -5,7 +5,7 @@ import pytest
 
 
 # Mock environment variables
-os.environ["CRATEY_VALIDATOR_API_URL"] = "https://cratey.validator.api"
+os.environ["ROCRATE_VALIDATION_API_URL"] = "https://rocrate.validation.api"
 
 
 @pytest.fixture
