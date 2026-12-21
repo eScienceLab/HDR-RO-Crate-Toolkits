@@ -49,6 +49,7 @@ def test_main_success(tmp_path, submission_crate, mock_wb_config, monkeypatch):
 
     assert exit_code == ExitCode.SUCCESS
     assert (output_dir / ROCRATE_METADATA_FILENAME).exists()
+    assert (output_dir / "tes.json").exists()
 
 
 def test_main_nested_output_returns_output_error(submission_crate, mock_wb_config):
