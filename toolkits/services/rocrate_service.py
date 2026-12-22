@@ -256,19 +256,11 @@ def create_tes_result_crate(input_crate: FiveSafesCrate, paths_dict: dict, roc_o
 def write_crate(crate: FiveSafesCrate, input_path: Path, output_rocrate: Path) -> bool:
     """Copy RO-Crate payload files from a directory or ZIP archive, and write metadata."""
 
-    # TODO: Replace this function with safe saving from `5s-crate-py` when it exists.
-
-    # Copy RO-Crate payload files to the output path
-    if input_path.is_dir():
-        shutil.copytree(input_path, output_rocrate, dirs_exist_ok=True)
-    elif is_zipfile(input_path):
-        with ZipFile(input_path, "r") as zip_file:
-            zip_file.extractall(output_rocrate)
-    else:
-        shutil.copytree(input_path.parent, output_rocrate, dirs_exist_ok=True)
+    # TODO: This now relies on safe_write function in fivesafes_rocrate_py library
+    #       consider if we should remove this function, or if some functionality still needed.
 
     # Write crate to output path
-    crate.write(str(output_rocrate))
+    crate.write(output_rocrate)
 
     return True
 

@@ -234,3 +234,10 @@ def test_main_help_lists_options_and_exit_codes(capsys):
     out = capsys.readouterr().out
     assert "--disable_roc_validator" in out
     assert "exit codes:" in out
+
+
+def test_main_has_input_payload_files(tmp_path, mock_wb_config, mock_clients):
+    output_dir = tmp_path / "out"
+    main([str(FIXTURE_DIRS[1]), "--config_path", mock_wb_config, "--output_rocrate", str(output_dir), "-v"])
+
+    assert (output_dir / "tes.json").exists()
