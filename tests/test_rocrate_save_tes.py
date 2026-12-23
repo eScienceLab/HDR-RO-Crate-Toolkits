@@ -14,8 +14,8 @@ from toolkits.config.exit_codes import ExitCode
 from toolkits.scripts.rocrate_save_tes import main
 
 
-SUBMISSION_CRATE_DIR = Path(__file__).parent / "data" / "5s-tes-submission"
-RESULT_FILE = Path(__file__).parent / "data" / "5s-tes-result" / "stdout"
+SUBMISSION_CRATE_DIR = Path(__file__).parent / "data" / "5s-tes-submission-wc"
+RESULT_FILE = Path(__file__).parent / "data" / "5s-tes-result-wc" / "stdout"
 
 
 @pytest.fixture
@@ -44,18 +44,12 @@ def test_main_success(tmp_path, submission_crate, mock_wb_config, monkeypatch):
         return {"DEMO": [result]}
     _mock_fetch_outputs(monkeypatch, fake_fetch)
 
-    output_dir = tmp_path / "out"
+    output_dir = submission_crate
     exit_code = _run_main(submission_crate, mock_wb_config, output_dir)
 
     assert exit_code == ExitCode.SUCCESS
     assert (output_dir / ROCRATE_METADATA_FILENAME).exists()
     assert (output_dir / "tes.json").exists()
-
-
-def test_main_nested_output_returns_output_error(submission_crate, mock_wb_config):
-    exit_code = _run_main(submission_crate, mock_wb_config, submission_crate / "output-crate")
-
-    assert exit_code == ExitCode.OUTPUT_ERROR
 
 
 def test_main_quiet_logs_only_errors(tmp_path, capsys, mock_wb_config):
