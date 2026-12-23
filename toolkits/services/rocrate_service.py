@@ -215,7 +215,8 @@ def create_tes_result_crate(input_crate: FiveSafesCrate, paths_dict: dict, roc_o
         A Five Safes RO-Crate with results of a TES task
     """
 
-    crate = initialise_snapshot(input_crate)
+    #crate = initialise_snapshot(input_crate)
+    crate = input_crate
 
     result_entities = []
     paths = [path for path_list in paths_dict.values() for path in path_list]
@@ -260,7 +261,7 @@ def write_crate(crate: FiveSafesCrate, input_path: Path, output_rocrate: Path) -
     #       consider if we should remove this function, or if some functionality still needed.
 
     # Write crate to output path
-    crate.write(output_rocrate)
+    crate.safe_write(output_rocrate)
 
     return True
 

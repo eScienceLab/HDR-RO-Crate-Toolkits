@@ -14,8 +14,8 @@ from toolkits.scripts.rocrate_to_tes import main
 
 
 FIXTURE_DIRS = [
-    Path(__file__).parent / "data" / "embedded-5s-tes-pre-submission",
-    Path(__file__).parent / "data" / "5s-tes-pre-submission",
+    Path(__file__).parent / "data" / "embedded-5s-tes-pre-submission-snapshot",
+    Path(__file__).parent / "data" / "5s-tes-pre-submission-snapshot",
 ]
 FIXTURE_METADATA_PATHS = [dir / ROCRATE_METADATA_FILENAME for dir in FIXTURE_DIRS]
 

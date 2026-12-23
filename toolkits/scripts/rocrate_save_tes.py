@@ -86,10 +86,6 @@ def main(argv=None):
         logger.error(exc)
         return ExitCode.INPUT_ERROR
 
-    if not is_valid_output_rocrate_path(Path(args.input_path), args.output_rocrate):
-        logger.error("The output path cannot be nested in the input path")
-        return ExitCode.OUTPUT_ERROR
-
     wb = Workbench()
     try:
         # Raises FileNotFoundError, yaml.YAMLError, pydantic.ValidationError (a ValueError)
