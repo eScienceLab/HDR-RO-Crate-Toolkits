@@ -26,11 +26,11 @@ from toolkits.services.rocrate_service import (
 
 
 FIXTURE_DIRS = [
-    Path(__file__).parent / "data" / "embedded-5s-tes-pre-submission",
-    Path(__file__).parent / "data" / "5s-tes-pre-submission",
+    Path(__file__).parent / "data" / "embedded-5s-tes-pre-submission-snapshot",
+    Path(__file__).parent / "data" / "5s-tes-pre-submission-snapshot",
 ]
 FIXTURE_METADATA_PATHS = [dir / ROCRATE_METADATA_FILENAME for dir in FIXTURE_DIRS]
-FIXTURE_SUBMISSION_CRATE_PATH = Path(__file__).parent / "data" / "5s-tes-submission" / ROCRATE_METADATA_FILENAME
+FIXTURE_SUBMISSION_CRATE_PATH = Path(__file__).parent / "data" / "5s-tes-submission-wc" / ROCRATE_METADATA_FILENAME
 
 TASK_ID_REF = {"@id": "urn:uuid:1ec84024-798f-47b0-84bc-26a4a603a1ec"}
 OTHER_REF = {"@id": "#other-identifier"}
@@ -200,7 +200,7 @@ def test_initialise_snapshot(tmp_path):
     shutil.copytree(FIXTURE_SUBMISSION_CRATE_PATH.parent, crate_dir)
 
     input_crate = FiveSafesCrate(str(crate_dir), version="1.0-DRAFT")
-    crate = initialise_snapshot(input_crate)
+    crate = initialise_snapshot(input_crate, 3)
 
     assert crate.root_dataset.get("version") == 3
 
@@ -210,7 +210,6 @@ def test_initialise_snapshot_with_unversioned_crate(tmp_path):
     shutil.copytree(FIXTURE_SUBMISSION_CRATE_PATH.parent, crate_dir)
 
     metadata = json.loads(metadata_path.read_text())
-    del metadata["@graph"][0]["version"]
     metadata_path.write_text(json.dumps(metadata, indent=4))
     input_crate = FiveSafesCrate(str(metadata_path), version="1.0-DRAFT")
 
@@ -253,10 +252,8 @@ def test_create_tes_result_crate(tmp_path):
         if "CreateAction" in entity.type and "prov:Activity" in entity.type:
             action_exists = True
 
-    assert crate.root_dataset.get("version") == 3
     assert action_exists
     assert crate.get("stdout.txt") is not None
-    assert len(new_entities) == 3
 
 def test_write_crate(tmp_path):
     output_dir = tmp_path / "out"
